@@ -1,4 +1,3 @@
-
 #include <iostream>
 #include <vector>
 #include <string>
@@ -31,26 +30,32 @@ int main() {
     for (string l : IC) {
 
         for (char &c : l)
-            if (c == '(' || c == ')' || c == ',') c = ' ';
+            if (c == '(' || c == ')' || c == ',')
+                c = ' ';
 
         stringstream ss(l);
         string a, b, c, d, e, f;
-        ss >> a >> b >> c >> d >> e >> f;
+
+        ss >> a;
+
+        if (a == "AD") continue;
+
+        ss >> b >> c >> d >> e >> f;
 
         if (b == "AD") continue;
 
         if (b == "DL") {
+
             if (c == "01")
                 cout << a << " 00 0 " << f << "\n";
+
         }
 
-        else {
+        else if (b == "IS") {
 
             int opcode = stoi(c);
-            int reg = 0, addr = 0;
-
-            if (d != "" && isdigit(d[0]))
-                reg = stoi(d);
+            int reg = stoi(d);
+            int addr = 0;
 
             if (e == "S")
                 addr = SYMTAB[stoi(f) - 1];
@@ -65,4 +70,3 @@ int main() {
 
     return 0;
 }
-
